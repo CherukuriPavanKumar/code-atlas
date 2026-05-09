@@ -6,7 +6,6 @@ import {
   useContext,
   useState,
   useCallback,
-  useEffect,
   ReactNode,
 } from "react";
 import { AnalysisResult, StreamingAnalysis, AnalysisStage } from "@/lib/types";
@@ -40,20 +39,8 @@ const AnalysisContext = createContext<AnalysisContextType | undefined>(
 export function AnalysisProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<StreamingAnalysis>(initialStatus);
   const [result, setResult] = useState<Partial<AnalysisResult> | null>(null);
-  const [tier, setTier] = useState<UserTier>("anonymous");
-
-  // Fetch the user's actual tier on mount so feature gates are correct
-  // even before an analysis stream sets it
-  useEffect(() => {
-    fetch("/api/auth/usage")
-      .then((r) => r.json())
-      .then((data) => {
-        if (data.tier) setTier(data.tier as UserTier);
-      })
-      .catch(() => {
-        // Silently default to anonymous
-      });
-  }, []);
+  // Default to "pro" — auth/billing removed, all features unlocked
+  const [tier, setTier] = useState<UserTier>("pro");
 
   const updateResult = useCallback((updates: Partial<AnalysisResult>) => {
     setResult((prev) => ({ ...prev, ...updates }));

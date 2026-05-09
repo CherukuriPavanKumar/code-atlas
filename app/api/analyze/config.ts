@@ -3,7 +3,7 @@ import { EnvConfig } from "./types";
 
 export const MODEL_ID = "arcee-ai/trinity-large-preview:free";
 
-export const AI_CONFIG = {
+const AI_CONFIG = {
   temperature: 0.7,
   maxOutputTokens: 4000,
 } as const;

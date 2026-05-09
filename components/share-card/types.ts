@@ -48,7 +48,7 @@ export interface BreakdownItem {
   v: number;
 }
 
-export interface VariantProps {
+interface VariantProps {
   data: ShareCardData;
   config: ScoreConfig;
   showWatermark?: boolean;

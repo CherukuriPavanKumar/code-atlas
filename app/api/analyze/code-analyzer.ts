@@ -1,6 +1,6 @@
 import { FileNode } from "@/lib/types";
 
-export interface DetectedPattern {
+interface DetectedPattern {
   name: string;
   files: string[];
 }

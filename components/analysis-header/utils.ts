@@ -62,7 +62,7 @@ export function generateExtendedAnalysis(
   };
 }
 
-export function generateTargetAudienceFallback(
+function generateTargetAudienceFallback(
   topics: string[],
   language?: string | null
 ): string {
@@ -104,7 +104,7 @@ export function generateTargetAudienceFallback(
   }
 }
 
-export function generateRunCommands(
+function generateRunCommands(
   language: string,
   techStack: string[],
   repoFullName: string
@@ -153,7 +153,7 @@ export function generateRunCommands(
   return commands;
 }
 
-export function generateKeyFolders(
+function generateKeyFolders(
   fileTree?: FileNode[],
   language?: string,
   techStack?: string[]
@@ -201,7 +201,7 @@ export function generateKeyFolders(
   return folders.slice(0, 6);
 }
 
-export function getFolderDescription(
+function getFolderDescription(
   name: string,
   language?: string,
   techStack?: string[]

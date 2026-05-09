@@ -69,7 +69,7 @@ export interface ColorClasses {
   bg: string;
 }
 
-export interface CopyButtonProps {
+interface CopyButtonProps {
   text: string;
   label?: string;
   className?: string;

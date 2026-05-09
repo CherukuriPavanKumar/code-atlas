@@ -326,39 +326,156 @@ export function useAnalysis() {
   };
 }
 
+/**
+ * Safely extract a top-level JSON field value from a potentially
+ * truncated JSON string. Uses a targeted regex for simple types and
+ * a bracket-balanced scan for objects/arrays.
+ */
+function extractField(json: string, field: string): unknown {
+  const fieldPattern = new RegExp(`"${field}"\\s*:\\s*`);
+  const match = fieldPattern.exec(json);
+  if (!match) return undefined;
+
+  const startIdx = match.index + match[0].length;
+  const firstChar = json[startIdx];
+
+  // Simple string value
+  if (firstChar === '"') {
+    const strMatch = json.slice(startIdx).match(/^"((?:[^"\\]|\\.)*)"/);
+    return strMatch ? strMatch[1] : undefined;
+  }
+
+  // Object or array — scan for balanced brackets
+  if (firstChar === '{' || firstChar === '[') {
+    const open = firstChar === '{' ? '{' : '[';
+    const close = firstChar === '{' ? '}' : ']';
+    let depth = 0;
+    let inString = false;
+    let escape = false;
+
+    for (let i = startIdx; i < json.length; i++) {
+      const c = json[i];
+      if (escape) { escape = false; continue; }
+      if (c === '\\' && inString) { escape = true; continue; }
+      if (c === '"') { inString = !inString; continue; }
+      if (inString) continue;
+      if (c === open) depth++;
+      if (c === close) {
+        depth--;
+        if (depth === 0) {
+          try {
+            return JSON.parse(json.slice(startIdx, i + 1));
+          } catch {
+            return undefined;
+          }
+        }
+      }
+    }
+    return undefined;
+  }
+
+  // Number, boolean, null
+  const primitiveMatch = json.slice(startIdx).match(/^(true|false|null|-?\d+(?:\.\d+)?)/);
+  return primitiveMatch ? JSON.parse(primitiveMatch[1]) : undefined;
+}
+
 function processFinalResult(
   aiContent: string,
   current: Partial<AnalysisResult>,
 ): Partial<AnalysisResult> {
+  // ── Step 1: Try full JSON parse first (fast path) ─────────────────
   try {
     const match = aiContent.match(/\{[\s\S]*\}/);
     if (match) {
       const data = JSON.parse(match[0]);
+      if (data && typeof data === 'object' && data.summary !== undefined) {
+        return {
+          ...current,
+          summary: data.summary || "",
+          whatItDoes: data.whatItDoes || "",
+          targetAudience: data.targetAudience || "",
+          techStack: data.techStack || [],
+          howToRun: data.howToRun || [],
+          keyFolders: data.keyFolders || [],
+          insights: data.insights || [],
+          coreFeatures: data.coreFeatures || [],
+          keyConcepts: data.keyConcepts || [],
+          designPatterns: data.designPatterns || [],
+          architecture: data.architecture || [],
+          dataFlow: data.dataFlow || { nodes: [], edges: [] },
+          dependencyGraph: data.dependencyGraph || { nodes: [], edges: [] },
+          diagrams: data.diagrams,
+          onboarding: data.onboarding || undefined,
+          scores: current.scores,
+          automations: current.automations,
+          refactors: current.refactors,
+        };
+      }
+    }
+  } catch {
+    // Fall through to field-by-field extraction
+  }
+
+  // ── Step 2: Field-by-field surgical extraction (handles truncated JSON) ──
+  console.warn("[CodeAtlas] Full JSON parse failed — using field extractor");
+  try {
+    const extract = (field: string) => extractField(aiContent, field);
+
+    const summary = extract("summary") as string | undefined;
+    const whatItDoes = extract("whatItDoes") as string | undefined;
+    const targetAudience = extract("targetAudience") as string | undefined;
+    const techStack = extract("techStack") as string[] | undefined;
+    const howToRun = extract("howToRun") as string[] | undefined;
+    const keyFolders = extract("keyFolders");
+    const insights = extract("insights");
+    const coreFeatures = extract("coreFeatures");
+    const keyConcepts = extract("keyConcepts");
+    const designPatterns = extract("designPatterns");
+    const architecture = extract("architecture");
+    const dataFlow = extract("dataFlow");
+    const dependencyGraph = extract("dependencyGraph");
+    const diagrams = extract("diagrams");
+    const onboarding = extract("onboarding");
+
+    // Only use extracted result if we got at least a summary
+    if (summary) {
       return {
         ...current,
-        summary: data.summary || "",
-        whatItDoes: data.whatItDoes || "",
-        targetAudience: data.targetAudience || "",
-        techStack: data.techStack || [],
-        howToRun: data.howToRun || [],
-        keyFolders: data.keyFolders || [],
-        insights: data.insights || [],
-        coreFeatures: data.coreFeatures || [],
-        keyConcepts: data.keyConcepts || [],
-        designPatterns: data.designPatterns || [],
-        architecture: data.architecture || [],
-        dataFlow: data.dataFlow || { nodes: [], edges: [] },
-        dependencyGraph: data.dependencyGraph || { nodes: [], edges: [] },
-        diagrams: data.diagrams,
+        summary: summary || "",
+        whatItDoes: whatItDoes || "",
+        targetAudience: targetAudience || "",
+        techStack: (techStack as string[]) || [],
+        howToRun: (howToRun as string[]) || [],
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        keyFolders: (keyFolders as any[]) || [],
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        insights: (insights as any[]) || [],
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        coreFeatures: (coreFeatures as any[]) || [],
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        keyConcepts: (keyConcepts as any[]) || [],
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        designPatterns: (designPatterns as any[]) || [],
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        architecture: (architecture as any[]) || [],
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        dataFlow: (dataFlow as any) || { nodes: [], edges: [] },
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        dependencyGraph: (dependencyGraph as any) || { nodes: [], edges: [] },
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        diagrams: diagrams as any,
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        onboarding: onboarding as any || undefined,
         scores: current.scores,
         automations: current.automations,
         refactors: current.refactors,
       };
     }
   } catch (e) {
-    console.error("Parse error:", e);
+    console.error("Field extractor error:", e);
   }
 
+  // ── Step 3: Last resort — return what we have ─────────────────────
   return {
     ...current,
     summary: "Analysis completed.",

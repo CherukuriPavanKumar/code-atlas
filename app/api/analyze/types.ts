@@ -17,7 +17,7 @@ export interface RateLimitResult {
   remaining: number;
 }
 
-export interface StreamEventMetadata {
+interface StreamEventMetadata {
   type: "metadata";
   data: {
     metadata: RepoMetadata;
@@ -28,21 +28,21 @@ export interface StreamEventMetadata {
   };
 }
 
-export interface StreamEventContent {
+interface StreamEventContent {
   type: "content";
   data: string;
 }
 
-export interface StreamEventError {
+interface StreamEventError {
   type: "error";
   data: string;
 }
 
-export interface StreamEventDone {
+interface StreamEventDone {
   type: "done";
 }
 
-export interface StreamEventScores {
+interface StreamEventScores {
   type: "scores";
   data: {
     overall: number;
@@ -56,7 +56,7 @@ export interface StreamEventScores {
   };
 }
 
-export interface StreamEventAutomations {
+interface StreamEventAutomations {
   type: "automations";
   data: Array<{
     id: string;
@@ -72,12 +72,12 @@ export interface StreamEventAutomations {
   }>;
 }
 
-export interface StreamEventRefactors {
+interface StreamEventRefactors {
   type: "refactors";
   data: GeneratedRefactor[];
 }
 
-export interface StreamEventTier {
+interface StreamEventTier {
   type: "tier";
   data: string; // UserTier
 }
@@ -95,7 +95,7 @@ export type StreamEvent =
 export type RepoMetadata = Awaited<ReturnType<typeof fetchRepoMetadata>>;
 export type FileStats = ReturnType<typeof calculateFileStats>;
 
-export interface AnalyzeRequestBody {
+interface AnalyzeRequestBody {
   url: string;
   branch?: string;
 }

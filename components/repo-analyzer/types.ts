@@ -5,7 +5,7 @@ export interface SectionHeaderProps {
   icon?: IconSvgElement;
 }
 
-export interface TabTriggerItemProps {
+interface TabTriggerItemProps {
   value: string;
   icon: IconSvgElement;
   label: string;
@@ -18,7 +18,7 @@ export interface EmptyStateProps {
   description: string;
 }
 
-export interface BranchIndicatorProps {
+interface BranchIndicatorProps {
   branch: string;
   isDefault?: boolean;
 }

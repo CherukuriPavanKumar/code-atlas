@@ -43,7 +43,7 @@ export function formatDate(dateString: string): string {
   });
 }
 
-export function getScoreLevel(
+function getScoreLevel(
   score: number
 ): "excellent" | "good" | "fair" | "poor" {
   if (score >= SCORE_THRESHOLDS.excellent) return "excellent";
@@ -52,7 +52,7 @@ export function getScoreLevel(
   return "poor";
 }
 
-export function getScoreColor(score: number): string {
+function getScoreColor(score: number): string {
   const level = getScoreLevel(score);
   const colors = {
     excellent: "text-green-500",
@@ -63,7 +63,7 @@ export function getScoreColor(score: number): string {
   return colors[level];
 }
 
-export function getScoreBgColor(score: number): string {
+function getScoreBgColor(score: number): string {
   const level = getScoreLevel(score);
   const colors = {
     excellent: "bg-green-500/10 border-green-500/20",
@@ -74,7 +74,7 @@ export function getScoreBgColor(score: number): string {
   return colors[level];
 }
 
-export function getScoreGradient(score: number): string {
+function getScoreGradient(score: number): string {
   const level = getScoreLevel(score);
   const gradients = {
     excellent: "from-green-500 to-emerald-500",
@@ -85,7 +85,7 @@ export function getScoreGradient(score: number): string {
   return gradients[level];
 }
 
-export function getPriorityColor(
+function getPriorityColor(
   priority: "low" | "medium" | "high" | "critical"
 ): string {
   const colors = {

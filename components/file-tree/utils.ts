@@ -37,7 +37,7 @@ export function getFileExtension(filename: string): string {
   return filename.split(".").pop()?.toLowerCase() || "";
 }
 
-export function sortFileNodes(nodes: FileNode[]): FileNode[] {
+function sortFileNodes(nodes: FileNode[]): FileNode[] {
   return [...nodes].sort((a, b) => {
     // Directories come first
     if (a.type === "directory" && b.type !== "directory") return -1;

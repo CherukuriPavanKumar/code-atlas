@@ -6,7 +6,7 @@ export interface MermaidDiagram {
   code: string;
 }
 
-export interface DiagramsData {
+interface DiagramsData {
   architecture?: MermaidDiagram;
   dataFlow?: MermaidDiagram;
   components?: MermaidDiagram;
@@ -74,7 +74,7 @@ function getNodeShape(type: string): { open: string; close: string } {
 /**
  * Generate architecture diagram from components
  */
-export function generateArchitectureDiagram(
+function generateArchitectureDiagram(
   components: ArchitectureComponent[],
 ): MermaidDiagram {
   if (!components || components.length === 0) {
@@ -249,7 +249,7 @@ export function generateDataFlowDiagram(
 /**
  * Generate a sequence diagram from data flow
  */
-export function generateSequenceDiagram(
+function generateSequenceDiagram(
   nodes: DataFlowNode[],
   edges: DataFlowEdge[],
 ): MermaidDiagram {
@@ -297,7 +297,7 @@ export function generateSequenceDiagram(
 /**
  * Validate Mermaid diagram syntax
  */
-export function validateMermaidSyntax(code: string): boolean {
+function validateMermaidSyntax(code: string): boolean {
   if (!code || typeof code !== "string") return false;
 
   const validStarts = [
@@ -319,7 +319,7 @@ export function validateMermaidSyntax(code: string): boolean {
 /**
  * Parse AI-generated diagrams or generate from data
  */
-export function processDiagrams(
+function processDiagrams(
   aiDiagrams: DiagramsData | undefined,
   architecture: ArchitectureComponent[] | undefined,
   dataFlow: { nodes: DataFlowNode[]; edges: DataFlowEdge[] } | undefined,

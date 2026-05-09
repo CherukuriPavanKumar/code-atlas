@@ -18,7 +18,7 @@ export interface TreeNodeProps {
   defaultExpandLevel?: number;
 }
 
-export interface FileIconProps {
+interface FileIconProps {
   filename: string;
   className?: string;
 }
@@ -32,4 +32,4 @@ export interface EmptyStateProps {
   description?: string;
 }
 
-export type IconMapType = Record<string, JSX.Element>;
+type IconMapType = Record<string, JSX.Element>;

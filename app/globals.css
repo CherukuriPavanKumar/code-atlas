@@ -207,3 +207,78 @@ html {
     @apply bg-background text-foreground;
   }
 }
+
+/* ── Premium IDE Design Tokens ─────────────────────────────────── */
+:root {
+  --neon-cyan: rgba(34, 211, 238, 1);
+  --neon-cyan-glow: rgba(34, 211, 238, 0.4);
+  --neon-violet: rgba(139, 92, 246, 1);
+  --neon-violet-glow: rgba(139, 92, 246, 0.4);
+  --glass-bg: rgba(13, 13, 15, 0.95);
+  --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+/* Glow pulse animation for active indicators */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 6px var(--neon-cyan-glow); }
+  50% { box-shadow: 0 0 14px var(--neon-cyan-glow), 0 0 28px var(--neon-cyan-glow); }
+}
+
+/* Typing cursor animation */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Animated gradient text */
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Node entrance animation for graph */
+@keyframes node-appear {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Edge flow animation */
+@keyframes edge-flow {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Glass panel utility */
+.glass-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Neon text */
+.text-neon-cyan {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 12px var(--neon-cyan-glow);
+}
+
+/* IDE scrollbar — subtle dark track */
+.ide-scroll::-webkit-scrollbar {
+  width: 4px;
+  display: block;
+}
+.ide-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.ide-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+}
+.ide-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.15);
+}
+.ide-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.08) transparent;
+}

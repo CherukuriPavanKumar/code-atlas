@@ -30,7 +30,7 @@ function normalizeToGitHubUrl(input: string): string {
   return trimmed;
 }
 
-export const githubUrlSchema = z
+const githubUrlSchema = z
   .string()
   .min(1, "GitHub URL or owner/repo is required")
   .refine(isValidGitHubInput, {
@@ -39,7 +39,7 @@ export const githubUrlSchema = z
   })
   .transform(normalizeToGitHubUrl);
 
-export function parseGitHubUrl(
+function parseGitHubUrl(
   input: string
 ): { owner: string; repo: string } | null {
   const trimmed = input.trim();

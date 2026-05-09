@@ -94,7 +94,7 @@ export function generateShareUrl(data: ShareCardData): string {
   return `${SITE_URL}/share/${data.repoFullName}${branchParam}`;
 }
 
-export function generateTwitterShareUrl(data: ShareCardData): string {
+function generateTwitterShareUrl(data: ShareCardData): string {
   const scoreEmoji =
     data.overallScore >= 80 ? "🟢" : data.overallScore >= 60 ? "🟡" : "🔴";
 
@@ -116,7 +116,7 @@ Analyze any GitHub repo instantly 👇`;
   )}&url=${encodeURIComponent(SITE_URL)}`;
 }
 
-export function generateLinkedInShareUrl(data: ShareCardData): string {
+function generateLinkedInShareUrl(data: ShareCardData): string {
   const branchInfo = data.branch ? ` (${data.branch} branch)` : "";
 
   const text = `🔍 Just analyzed ${
@@ -202,7 +202,7 @@ function getEffortBadge(effort: string): string {
 /**
  * Generate simple English summary text for copying
  */
-export function generateSummaryText(result: Partial<AnalysisResult>): string {
+function generateSummaryText(result: Partial<AnalysisResult>): string {
   if (!result.metadata) return "";
 
   const parts: string[] = [];
@@ -405,7 +405,7 @@ export function generateSummaryText(result: Partial<AnalysisResult>): string {
 /**
  * Generate detailed, professionally styled markdown documentation
  */
-export function generateMarkdownSummary(
+function generateMarkdownSummary(
   result: Partial<AnalysisResult>
 ): string {
   if (!result.metadata) return "";

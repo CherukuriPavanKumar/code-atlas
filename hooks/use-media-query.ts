@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-export function useMediaQuery(query: string): boolean {
+function useMediaQuery(query: string): boolean {
   const [matches, setMatches] = useState(() => {
     if (typeof window === "undefined") return false;
     return window.matchMedia(query).matches;
@@ -29,6 +29,6 @@ export function useIsMobile() {
   return useMediaQuery("(max-width: 767px)");
 }
 
-export function useIsDesktop() {
+function useIsDesktop() {
   return useMediaQuery("(min-width: 1024px)");
 }

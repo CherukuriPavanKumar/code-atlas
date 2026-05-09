@@ -1,6 +1,6 @@
 import { validateGitHubUrl } from "@/lib/validators";
 
-export function sanitizeUrl(url: unknown): string {
+function sanitizeUrl(url: unknown): string {
   if (typeof url !== "string") {
     throw new Error("URL must be a string");
   }
@@ -14,7 +14,7 @@ export function sanitizeUrl(url: unknown): string {
   return sanitized;
 }
 
-export function sanitizeBranch(branch: unknown): string | undefined {
+function sanitizeBranch(branch: unknown): string | undefined {
   if (branch === undefined || branch === null || branch === "") {
     return undefined;
   }
@@ -33,7 +33,7 @@ export function sanitizeBranch(branch: unknown): string | undefined {
   return sanitized;
 }
 
-export function validateRepoIdentifiers(owner: string, repo: string): boolean {
+function validateRepoIdentifiers(owner: string, repo: string): boolean {
   const validNamePattern = /^[a-zA-Z0-9_.-]+$/;
   return validNamePattern.test(owner) && validNamePattern.test(repo);
 }

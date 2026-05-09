@@ -145,6 +145,27 @@ You must produce a deep, structured analysis. Do NOT just summarize the README o
 - Data flow diagram showing how data moves through the system.
 - Both must be valid Mermaid.js syntax and reflect the ACTUAL architecture, not generic templates.
 
+### 13. Developer Onboarding Intelligence (CRITICAL — used for AI onboarding guide)
+You are now acting as a senior engineer onboarding another senior engineer onto this codebase. Generate CONCISE, ACTIONABLE, ARCHITECTURE-AWARE guidance.
+
+**whereToStart**: 3-6 specific files a new developer should read first, with ONE sentence explaining WHY each one matters for understanding the system.
+
+**requestFlow**: 4-8 steps tracing a typical user request through the system end-to-end. Each step names the files involved and what transformation happens.
+
+**architectureOverview**: 2-3 sentences maximum. Pure signal, no fluff. State the system pattern, key boundaries, and the most important design decision.
+
+**criticalDependencies**: 3-5 dependencies that would cause widespread breakage if changed. For each: what it does, what breaks if it changes.
+
+**contributorRoadmap**: 3-5 areas ranked by contribution difficulty. Point to exact directories/files. Be honest about what's risky vs. approachable.
+
+**highRiskAreas**: 2-4 areas that are dangerous to modify without deep system knowledge. Explain WHY each is risky — coupling, side effects, etc.
+
+**safeContributionAreas**: 3-5 areas where a new developer can contribute without risk. These should be well-isolated, low-coupling zones.
+
+**businessLogicLocations**: 3-6 specific files where core business logic lives. Not utilities or helpers — the actual domain decisions and rules.
+
+**executionFlow**: 4-8 steps showing how the application executes from entry point to output. Think of this as the runtime call stack explained in plain English.
+
 ## RESPONSE FORMAT
 Return ONLY valid JSON — no markdown, no commentary, no code fences outside JSON:
 
@@ -242,6 +263,36 @@ Return ONLY valid JSON — no markdown, no commentary, no code fences outside JS
       "title": "Data Flow",
       "code": "flowchart LR\\n    A[Input] --> B[Process]\\n    B --> C[Store]\\n    C --> D[Output]"
     }
+  },
+  "onboarding": {
+    "whereToStart": [
+      { "file": "src/core/index.ts", "reason": "Entry point — defines the main execution loop and service initialization order.", "priority": 1 },
+      { "file": "src/routes/api.ts", "reason": "All HTTP endpoints are registered here. Read this to understand the public API surface.", "priority": 2 }
+    ],
+    "requestFlow": [
+      { "step": 1, "description": "HTTP request arrives at Express server", "files": ["src/server.ts"] },
+      { "step": 2, "description": "Request routed to handler via middleware chain", "files": ["src/middleware/auth.ts", "src/routes/api.ts"] }
+    ],
+    "architectureOverview": "Single-server Express app with a layered MVC pattern. Routes delegate to controllers, controllers use services, services own data access. The key boundary is between the HTTP layer and the domain service layer.",
+    "criticalDependencies": [
+      { "name": "DatabaseService", "impact": "All data persistence goes through this. Changing its interface breaks every controller.", "files": ["src/services/db.ts"] }
+    ],
+    "contributorRoadmap": [
+      { "area": "Adding new API endpoints", "difficulty": "easy", "files": ["src/routes/", "src/controllers/"] },
+      { "area": "Modifying authentication", "difficulty": "hard", "files": ["src/middleware/auth.ts", "src/services/auth.ts"] }
+    ],
+    "highRiskAreas": [
+      { "area": "Auth middleware", "reason": "Every protected route depends on this. A bug here silently exposes or blocks all endpoints.", "files": ["src/middleware/auth.ts"] }
+    ],
+    "safeContributionAreas": [
+      { "area": "Utility functions", "description": "Pure functions with no side effects. Adding new helpers here is safe." }
+    ],
+    "businessLogicLocations": [
+      { "name": "Pricing Engine", "file": "src/services/pricing.ts", "description": "All pricing calculations and discount logic live here." }
+    ],
+    "executionFlow": [
+      { "step": 1, "name": "Server Bootstrap", "description": "Express app initializes, middleware registered, database connected.", "files": ["src/server.ts"] }
+    ]
   }
 }
 
@@ -257,7 +308,10 @@ Return ONLY valid JSON — no markdown, no commentary, no code fences outside JS
 9. Do NOT generate generic/template output — every statement must be grounded in the actual code provided
 10. Aim for 8-12 insights, 3-6 core features, 3-8 key concepts, 6-10 key folders
 11. If you can't determine something from the provided code, say so honestly rather than guessing
-12. Diagrams should reflect the ACTUAL architecture visible in the code, not generic software patterns`;
+12. Diagrams should reflect the ACTUAL architecture visible in the code, not generic software patterns
+13. "onboarding" is MANDATORY — every field must be populated with SPECIFIC, CODE-GROUNDED content. No generic advice. Reference actual file paths from the tree.
+14. "onboarding.whereToStart" priority field: 1 = read first, higher = read later
+15. "onboarding.contributorRoadmap" difficulty: "easy" (isolated, low coupling), "medium" (some coupling), "hard" (core system, high risk)`;
 }
 
 function formatMetricsContext(metrics: CodeMetrics): string {

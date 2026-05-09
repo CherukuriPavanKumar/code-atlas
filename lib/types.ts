@@ -83,7 +83,7 @@ export interface KeyConcept {
   relatedFiles: string[];
 }
 
-export interface DesignPatternInfo {
+interface DesignPatternInfo {
   name: string;
   description: string;
   files: string[];
@@ -101,7 +101,7 @@ export interface Refactor {
   codeExample?: string;
 }
 
-export interface Automation {
+interface Automation {
   id: string;
   type: "issue" | "pull-request" | "workflow";
   title: string;
@@ -154,7 +154,7 @@ export interface DependencyEdge {
   type?: "direct" | "indirect";
 }
 
-export interface KeyFolder {
+interface KeyFolder {
   name: string;
   description: string;
 }
@@ -165,10 +165,70 @@ export interface MermaidDiagram {
   code: string;
 }
 
-export interface DiagramsData {
+interface DiagramsData {
   architecture?: MermaidDiagram;
   dataFlow?: MermaidDiagram;
   components?: MermaidDiagram;
+}
+
+export interface OnboardingStartFile {
+  file: string;
+  reason: string;
+  priority: number;
+}
+
+export interface OnboardingFlowStep {
+  step: number;
+  description: string;
+  files: string[];
+}
+
+export interface OnboardingDependency {
+  name: string;
+  impact: string;
+  files: string[];
+}
+
+export interface OnboardingRoadmapItem {
+  area: string;
+  difficulty: "easy" | "medium" | "hard";
+  files: string[];
+}
+
+export interface OnboardingRiskArea {
+  area: string;
+  reason: string;
+  files: string[];
+}
+
+export interface OnboardingSafeArea {
+  area: string;
+  description: string;
+}
+
+export interface OnboardingBusinessLogic {
+  name: string;
+  file: string;
+  description: string;
+}
+
+export interface OnboardingExecutionStep {
+  step: number;
+  name: string;
+  description: string;
+  files: string[];
+}
+
+export interface OnboardingData {
+  whereToStart: OnboardingStartFile[];
+  requestFlow: OnboardingFlowStep[];
+  architectureOverview: string;
+  criticalDependencies: OnboardingDependency[];
+  contributorRoadmap: OnboardingRoadmapItem[];
+  highRiskAreas: OnboardingRiskArea[];
+  safeContributionAreas: OnboardingSafeArea[];
+  businessLogicLocations: OnboardingBusinessLogic[];
+  executionFlow: OnboardingExecutionStep[];
 }
 
 export interface AnalysisResult {
@@ -200,6 +260,7 @@ export interface AnalysisResult {
     edges: DependencyEdge[];
   };
   diagrams?: DiagramsData;
+  onboarding?: OnboardingData;
   pullRequests?: Array<{
     id: string;
     title: string;
@@ -235,7 +296,7 @@ export interface StreamingAnalysis {
   error?: string;
 }
 
-export type IconProps = React.SVGProps<SVGSVGElement> & {
+type IconProps = React.SVGProps<SVGSVGElement> & {
   secondaryfill?: string;
   strokewidth?: number;
   title?: string;

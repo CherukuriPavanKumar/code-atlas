@@ -55,7 +55,7 @@ export function getClientIP(request: Request): string {
   return "unknown";
 }
 
-export function cleanupExpiredRecords(): void {
+function cleanupExpiredRecords(): void {
   const now = Date.now();
   for (const [ip, record] of rateLimitMap.entries()) {
     if (now > record.resetTime) {

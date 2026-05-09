@@ -8,7 +8,7 @@ import { CachedAnalysisResult } from "@/lib/server-cache";
 
 const encoder = new TextEncoder();
 
-export function encodeStreamEvent(event: StreamEvent): Uint8Array {
+function encodeStreamEvent(event: StreamEvent): Uint8Array {
   return encoder.encode(`data: ${JSON.stringify(event)}\n\n`);
 }
 

@@ -58,8 +58,8 @@ function HomeContent() {
         </div>
 
         <section className="flex-1 px-4 pb-16 pt-6 sm:px-6 lg:px-8" id="analyze">
-          <div className="mx-auto flex max-w-6xl flex-col items-center">
-            <div className="max-w-4xl text-center">
+          <div className="mx-auto flex max-w-[1400px] flex-col items-center">
+            <div className="max-w-4xl text-center w-full">
               <div className="mb-5 inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-medium text-primary shadow-[0_0_36px_rgba(34,211,238,0.14)]">
                 AI onboarding workspace
               </div>
@@ -74,9 +74,10 @@ function HomeContent() {
               </p>
             </div>
 
-            <div className="mt-10 w-full max-w-4xl">
+            <div className="mt-10 w-full">
               <RepoAnalyzer />
             </div>
+
 
             <div id="features" className="mt-14 grid w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {featureHighlights.map(({ icon: Icon, title, description }) => (

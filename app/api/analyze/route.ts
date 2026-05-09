@@ -26,11 +26,6 @@ import { generateAutomations } from "./automation-generator";
 import { generateRefactors } from "./refactor-generator";
 import { HealthCheckResponse, ErrorResponse } from "./types";
 import {
-  checkAnalysisRateLimit,
-  recordAnalysisRequest,
-  cleanupOldRequests,
-} from "@/lib/analysis-rate-limit";
-import {
   analysisResultCache,
 } from "@/lib/server-cache";
 
@@ -61,39 +56,9 @@ export async function POST(request: Request) {
     );
   }
 
-  // Daily tiered rate limit (DB-backed) — anon: 1/day, free: 3/day, pro: 44/day
-  let dailyLimit: Awaited<ReturnType<typeof checkAnalysisRateLimit>>;
-  try {
-    dailyLimit = await checkAnalysisRateLimit(request, clientIP);
-  } catch (err) {
-    console.error("Rate limit DB check failed, allowing request:", err);
-    dailyLimit = {
-      allowed: true,
-      remaining: 1,
-      limit: 1,
-      isAuthenticated: false,
-      userId: null,
-      tier: "anonymous",
-    };
-  }
-
-  if (!dailyLimit.allowed) {
-    const upgradeMsg = dailyLimit.tier === "anonymous"
-      ? "Daily limit reached. Sign in to get more analyses."
-      : dailyLimit.tier === "free"
-        ? "Daily limit reached. Upgrade to Pro for 44 analyses per day."
-        : "Daily analysis limit reached.";
-    return Response.json(
-      {
-        error: upgradeMsg,
-        code: "DAILY_LIMIT_REACHED",
-        limit: dailyLimit.limit,
-        remaining: 0,
-        tier: dailyLimit.tier,
-      },
-      { status: 429 },
-    );
-  }
+  const dailyLimit = {
+    tier: "pro" as const,
+  };
 
   try {
     const contentLength = request.headers.get("content-length");
@@ -258,16 +223,7 @@ export async function POST(request: Request) {
       },
     );
 
-    // Record the analysis in DB for rate-limiting (fire-and-forget)
-    const repoUrl = `https://github.com/${owner}/${repo}`;
-    recordAnalysisRequest(clientIP, repoUrl, dailyLimit.userId).catch((err) =>
-      console.error("Failed to record analysis request:", err),
-    );
-
-    // Periodically cleanup old records (~1% of requests)
-    if (Math.random() < 0.01) {
-      cleanupOldRequests().catch((err) => console.error("Failed to cleanup old requests:", err));
-    }
+    // DB tracking removed
 
     return new Response(stream, {
       headers: getStreamHeaders(rateLimit.remaining),

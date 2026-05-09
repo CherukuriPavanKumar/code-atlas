@@ -10,7 +10,6 @@ import { cn } from "@/lib/utils";
 import { AnalysisProvider } from "@/context/analysis-context";
 import "./fonts.css";
 import { ThemeProvider } from "@/context/theme-provider";
-import { SessionProvider } from "next-auth/react";
 import Script from "next/script";
 
 const geistSans = Geist({
@@ -226,7 +225,6 @@ export default function RootLayout({
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <SessionProvider>
         <AnalysisProvider>
           <ThemeProvider
             attribute="class"
@@ -237,7 +235,6 @@ export default function RootLayout({
             {children}
           </ThemeProvider>
         </AnalysisProvider>
-        </SessionProvider>
       </body>
     </html>
   );

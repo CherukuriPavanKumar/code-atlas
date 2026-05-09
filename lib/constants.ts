@@ -1,14 +1,14 @@
 // lib/constants.ts
-export const APP_NAME = "CodeAtlas";
-export const APP_DESCRIPTION = "AI-Powered Codebase Navigation Workspace";
+const APP_NAME = "CodeAtlas";
+const APP_DESCRIPTION = "AI-Powered Codebase Navigation Workspace";
 
-export const ANIMATION_DURATION = {
+const ANIMATION_DURATION = {
   fast: 0.15,
   normal: 0.3,
   slow: 0.5,
 };
 
-export const BREAKPOINTS = {
+const BREAKPOINTS = {
   sm: 640,
   md: 768,
   lg: 1024,
@@ -16,7 +16,7 @@ export const BREAKPOINTS = {
   "2xl": 1536,
 };
 
-export const FILE_ICONS: Record<string, string> = {
+const FILE_ICONS: Record<string, string> = {
   typescript: "📘",
   javascript: "📒",
   python: "🐍",
@@ -49,6 +49,6 @@ export const SCORE_THRESHOLDS = {
   poor: 0,
 };
 
-export const MAX_CHAT_MESSAGES = 50;
+const MAX_CHAT_MESSAGES = 50;
 export const MAX_FILE_TREE_DEPTH = 8;
 export const MAX_TREE_ITEMS = 1000;

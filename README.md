@@ -721,3 +721,4 @@ If you find CodeAtlas useful, please consider giving it a star!
 [![Share on LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/sharing/share-offsite/?url=https://CodeAtlas.CodeAtlas.live)
 
 </div>
+# code-atlas

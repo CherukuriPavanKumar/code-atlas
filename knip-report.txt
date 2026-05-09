@@ -1,0 +1,135 @@
+Unused files (31)
+app/api/analyze/pr-generator.ts               
+app/login/login-client.tsx                    
+components/about.tsx                          
+components/analysis-header/copy-button.tsx    
+components/analysis-header/summary-actions.tsx
+components/auth-button.tsx                    
+components/automations-panel.tsx              
+components/issues-panel.tsx                   
+components/pr-suggestions-panel.tsx           
+components/promo-banner.tsx                   
+components/recent-analyses.tsx                
+components/repo-analyzer/tab-trigger-item.tsx 
+components/share-button.tsx                   
+components/share-modal/tip-item.tsx           
+components/testimonial/avatar.tsx             
+components/testimonial/data.ts                
+components/testimonial/masonry.tsx            
+components/testimonial/testimonial.tsx        
+components/testimonial/tweet-card.tsx         
+components/testimonial/types.ts               
+components/testimonial/verified-badge.tsx     
+components/ui/alert.tsx                       
+components/ui/collapsible.tsx                 
+components/ui/dropdown-menu.tsx               
+components/ui/figma-cursor.tsx                
+components/ui/label.tsx                       
+components/ui/select.tsx                      
+components/ui/separator.tsx                   
+components/ui/textarea.tsx                    
+components/ui/theme-toggle.tsx                
+lib/env.ts                                    
+Unused dependencies (11)
+@ai-sdk/openai                 package.json:13:6
+@ai-sdk/react                  package.json:14:6
+@auth/prisma-adapter           package.json:15:6
+@prisma/client                 package.json:21:6
+@radix-ui/react-collapsible    package.json:22:6
+@radix-ui/react-dropdown-menu  package.json:24:6
+@radix-ui/react-label          package.json:25:6
+@radix-ui/react-select         package.json:29:6
+@radix-ui/react-separator      package.json:30:6
+date-fns                       package.json:37:6
+gsap                           package.json:39:6
+Unlisted dependencies (1)
+dotenv/config  prisma.config.ts:3:8
+Unused exports (63)
+AI_CONFIG                                 app/api/analyze/config.ts:6:14             
+envConfig                                 app/api/analyze/config.ts:67:10            
+cleanupExpiredRecords           function  app/api/analyze/rate-limit.ts:58:17        
+encodeStreamEvent               function  app/api/analyze/stream-handler.ts:11:17    
+sanitizeUrl                     function  app/api/analyze/validators.ts:3:17         
+sanitizeBranch                  function  app/api/analyze/validators.ts:17:17        
+validateRepoIdentifiers         function  app/api/analyze/validators.ts:36:17        
+BranchSelector                            components/analysis-header/index.tsx:525:10
+ExportActions                             components/analysis-header/index.tsx:526:10
+generateTargetAudienceFallback  function  components/analysis-header/utils.ts:65:17  
+generateRunCommands             function  components/analysis-header/utils.ts:107:17 
+generateKeyFolders              function  components/analysis-header/utils.ts:156:17 
+getFolderDescription            function  components/analysis-header/utils.ts:204:17 
+MAX_AUTO_EXPAND_LEVEL                     components/file-tree/constants.ts:5:14     
+CODE_EXTENSIONS                           components/file-tree/constants.ts:8:14     
+CONFIG_EXTENSIONS                         components/file-tree/constants.ts:9:14     
+sortFileNodes                   function  components/file-tree/utils.ts:40:17        
+badgeVariants                             components/ui/badge.tsx:46:17              
+buttonVariants                            components/ui/button.tsx:62:18             
+CardFooter                                components/ui/card.tsx:87:3                
+CardAction                                components/ui/card.tsx:89:3                
+CardDescription                           components/ui/card.tsx:90:3                
+DialogClose                               components/ui/dialog.tsx:134:3             
+DialogDescription                         components/ui/dialog.tsx:136:3             
+DialogFooter                              components/ui/dialog.tsx:137:3             
+DialogOverlay                             components/ui/dialog.tsx:139:3             
+DialogPortal                              components/ui/dialog.tsx:140:3             
+DialogTrigger                             components/ui/dialog.tsx:142:3             
+DrawerPortal                              components/ui/drawer.tsx:126:3             
+DrawerOverlay                             components/ui/drawer.tsx:127:3             
+DrawerFooter                              components/ui/drawer.tsx:132:3             
+DrawerDescription                         components/ui/drawer.tsx:134:3             
+PopoverAnchor                             components/ui/popover.tsx:48:51            
+TabsContent                               components/ui/tabs.tsx:66:39               
+useMediaQuery                   function  hooks/use-media-query.ts:5:17              
+useIsDesktop                    function  hooks/use-media-query.ts:32:17             
+signIn                                    lib/auth.ts:3:32                           
+signOut                                   lib/auth.ts:3:40                           
+APP_NAME                                  lib/constants.ts:2:14                      
+APP_DESCRIPTION                           lib/constants.ts:3:14                      
+ANIMATION_DURATION                        lib/constants.ts:5:14                      
+BREAKPOINTS                               lib/constants.ts:11:14                     
+FILE_ICONS                                lib/constants.ts:19:14                     
+MAX_CHAT_MESSAGES                         lib/constants.ts:52:14                     
+generateArchitectureDiagram     function  lib/mermaid.ts:77:17                       
+generateSequenceDiagram         function  lib/mermaid.ts:252:17                      
+validateMermaidSyntax           function  lib/mermaid.ts:300:17                      
+processDiagrams                 function  lib/mermaid.ts:322:17                      
+generatePDFReport               function  lib/pdf-export.ts:9:23                     
+previewPDFReport                function  lib/pdf-export.ts:837:23                   
+verifyPolarWebhook              function  lib/polar.ts:52:23                         
+generateTwitterShareUrl         function  lib/share.ts:97:17                         
+generateLinkedInShareUrl        function  lib/share.ts:119:17                        
+generateSummaryText             function  lib/share.ts:205:17                        
+generateMarkdownSummary         function  lib/share.ts:408:17                        
+getGateMessage                  function  lib/tiers.ts:78:17                         
+getScoreLevel                   function  lib/utils.ts:46:17                         
+getScoreColor                   function  lib/utils.ts:55:17                         
+getScoreBgColor                 function  lib/utils.ts:66:17                         
+getScoreGradient                function  lib/utils.ts:77:17                         
+getPriorityColor                function  lib/utils.ts:88:17                         
+githubUrlSchema                           lib/validators.ts:33:14                    
+parseGitHubUrl                  function  lib/validators.ts:42:17                    
+Unused exported types (24)
+DetectedPattern         interface  app/api/analyze/code-analyzer.ts:3:18    
+StreamEventMetadata     interface  app/api/analyze/types.ts:20:18           
+StreamEventContent      interface  app/api/analyze/types.ts:31:18           
+StreamEventError        interface  app/api/analyze/types.ts:36:18           
+StreamEventDone         interface  app/api/analyze/types.ts:41:18           
+StreamEventScores       interface  app/api/analyze/types.ts:45:18           
+StreamEventAutomations  interface  app/api/analyze/types.ts:59:18           
+StreamEventRefactors    interface  app/api/analyze/types.ts:75:18           
+StreamEventTier         interface  app/api/analyze/types.ts:80:18           
+AnalyzeRequestBody      interface  app/api/analyze/types.ts:98:18           
+CopyButtonProps         interface  components/analysis-header/types.ts:72:18
+FileIconProps           interface  components/file-tree/types.ts:21:18      
+IconMapType             type       components/file-tree/types.ts:35:13      
+TabTriggerItemProps     interface  components/repo-analyzer/types.ts:8:18   
+BranchIndicatorProps    interface  components/repo-analyzer/types.ts:21:18  
+VariantProps            interface  components/share-card/types.ts:51:18     
+ActionSectionProps      interface  components/share-modal/types.ts:20:18    
+TipItemProps            interface  components/share-modal/types.ts:26:18    
+DiagramsData            interface  lib/mermaid.ts:9:18                      
+DesignPatternInfo       interface  lib/types.ts:86:18                       
+Automation              interface  lib/types.ts:104:18                      
+KeyFolder               interface  lib/types.ts:157:18                      
+DiagramsData            interface  lib/types.ts:168:18                      
+IconProps               type       lib/types.ts:238:13                      

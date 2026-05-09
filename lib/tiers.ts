@@ -75,7 +75,7 @@ export function canAccessFeature(
 /**
  * Determine what message to show for a locked feature
  */
-export function getGateMessage(
+function getGateMessage(
   tier: UserTier,
   feature: keyof TierLimits["features"],
 ): { title: string; description: string; action: "login" | "upgrade" } | null {

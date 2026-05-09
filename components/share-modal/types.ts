@@ -17,13 +17,13 @@ export interface VariantConfig {
   size: string;
 }
 
-export interface ActionSectionProps {
+interface ActionSectionProps {
   icon: IconSvgElement;
   title: string;
   children: React.ReactNode;
 }
 
-export interface TipItemProps {
+interface TipItemProps {
   text: string;
 }
 
